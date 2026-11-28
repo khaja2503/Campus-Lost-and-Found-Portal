@@ -1,3 +1,4 @@
+
 const API = "/api";
 
 let token = localStorage.getItem("foundly_token") || "";
@@ -167,20 +168,25 @@ function updateAuthUI() {
 
 
 // Sign out
+function signOut() {
+  if (!confirm("Sign out of Foundly?")) {
+    return;
+  }
+
+  token = "";
+  currentUser = null;
+
+  localStorage.removeItem("foundly_token");
+  localStorage.removeItem("foundly_user");
+
+  updateAuthUI();
+  showDiscoverPage();
+
+  toast("You have signed out.");
+}
+
 if ($("userAvatar")) {
-  $("userAvatar").addEventListener("click", () => {
-    if (confirm("Sign out of Foundly?")) {
-      token = "";
-      currentUser = null;
-
-      localStorage.removeItem("foundly_token");
-      localStorage.removeItem("foundly_user");
-
-      updateAuthUI();
-
-      toast("You have signed out.");
-    }
-  });
+  $("userAvatar").addEventListener("click", signOut);
 }
 
 
@@ -290,17 +296,10 @@ function authModal(mode = "login") {
 
       localStorage.setItem("foundly_token", token);
 
-      // Fetch complete user details, including role
       await refreshCurrentUser();
 
       if (!currentUser) {
         throw new Error("Could not load user details.");
-      }
-
-      // Redirect admin to admin dashboard
-      if (currentUser.role === "admin") {
-        window.location.href = "admin.html";
-        return;
       }
 
       updateAuthUI();
@@ -780,23 +779,46 @@ if ($("allListings")) {
 
 // Dashboard navigation and data
 function showDashboardPage() {
-  [".hero", ".stats-strip", "#discover", "#how", ".cta"].forEach(selector => {
+  [
+    ".hero",
+    ".stats-strip",
+    "#discover",
+    "#how",
+    ".cta"
+  ].forEach(selector => {
     const section = document.querySelector(selector);
-    if (section) section.classList.add("hidden");
+
+    if (section) {
+      section.classList.add("hidden");
+    }
   });
 
   setHidden("dashboard", false);
 
   window.location.hash = "dashboard";
+
   loadDashboard();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 
 function showDiscoverPage() {
-  [".hero", ".stats-strip", "#discover", "#how", ".cta"].forEach(selector => {
+  [
+    ".hero",
+    ".stats-strip",
+    "#discover",
+    "#how",
+    ".cta"
+  ].forEach(selector => {
     const section = document.querySelector(selector);
-    if (section) section.classList.remove("hidden");
+
+    if (section) {
+      section.classList.remove("hidden");
+    }
   });
 
   setHidden("dashboard", true);
@@ -809,7 +831,10 @@ function showDiscoverPage() {
     );
   }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 
@@ -817,7 +842,9 @@ function getArrayFromResponse(data, possibleKeys) {
   if (Array.isArray(data)) return data;
 
   for (const key of possibleKeys) {
-    if (Array.isArray(data && data[key])) return data[key];
+    if (Array.isArray(data && data[key])) {
+      return data[key];
+    }
   }
 
   return [];
@@ -995,20 +1022,15 @@ async function initializeApp() {
   // Update login, avatar and dashboard buttons
   updateAuthUI();
 
-  // Redirect admin users
-  if (
-    currentUser &&
-    currentUser.role === "admin"
-  ) {
-    window.location.href = "admin.html";
-    return;
-  }
-
   // Load listings
   loadItems();
 
-  // Restore the dashboard if the page was refreshed on its URL hash
-  if (window.location.hash === "#dashboard" && currentUser) {
+  // Restore student dashboard only when its hash is present
+  if (
+    window.location.hash === "#dashboard" &&
+    currentUser &&
+    currentUser.role !== "admin"
+  ) {
     showDashboardPage();
   }
 }
