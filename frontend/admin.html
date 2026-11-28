@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundly | Admin Dashboard</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .admin-page {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .admin-header h1 {
+      font-size: 32px;
+    }
+
+    .admin-header p {
+      opacity: 0.7;
+      margin-top: 8px;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .stat-card {
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 15px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .stat-card h3 {
+      font-size: 15px;
+      opacity: 0.7;
+      margin-bottom: 12px;
+    }
+
+    .stat-card strong {
+      font-size: 32px;
+    }
+
+    .admin-section {
+      margin-top: 35px;
+    }
+
+    .admin-section h2 {
+      margin-bottom: 20px;
+    }
+
+    .admin-table-wrapper {
+      overflow-x: auto;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .admin-table th {
+      background: rgba(255,255,255,0.06);
+    }
+
+    .admin-btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      margin: 3px;
+    }
+
+    .approve-btn {
+      background: #1b9b67;
+      color: white;
+    }
+
+    .reject-btn {
+      background: #d94c4c;
+      color: white;
+    }
+
+    .refresh-btn {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .admin-message {
+      padding: 20px;
+      opacity: 0.7;
+    }
+
+    @media(max-width: 600px) {
+      .admin-header h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="admin-page">
+
+    <div class="admin-header">
+      <div>
+        <div class="eyebrow">FOUNDLY ADMIN PANEL</div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage campus lost and found activities.</p>
+      </div>
+
+      <button class="refresh-btn" id="refreshBtn">
+        Refresh Data ↻
+      </button>
+    </div>
+
+    <!-- Statistics -->
+    <section class="admin-stats">
+
+      <div class="stat-card">
+        <h3>Total Items</h3>
+        <strong id="totalItems">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <h3>Lost Items</h3>
+        <strong id="lostItems">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <h3>Found Items</h3>
+        <strong id="foundItems">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <h3>Total Claims</h3>
+        <strong id="totalClaims">0</strong>
+      </div>
+
+    </section>
+
+    <!-- All Items -->
+    <section class="admin-section">
+      <h2>All Lost & Found Items</h2>
+
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="itemsTable">
+            <tr>
+              <td colspan="5" class="admin-message">
+                Loading items...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Claims -->
+    <section class="admin-section">
+      <h2>Student Claims</h2>
+
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Claimant</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="claimsTable">
+            <tr>
+              <td colspan="5" class="admin-message">
+                Loading claims...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="admin.js"></script>
+
+</body>
+</html>
